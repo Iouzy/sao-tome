@@ -153,7 +153,7 @@ input[type=number],input[type=date]{width:100%;font:inherit;font-size:20px;font-
 input:focus,button:focus-visible,.tile:focus-visible{outline:3px solid var(--brand-soft);outline-offset:1px}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.08)}
-nav .in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav .in{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
 nav button{border:0;background:none;padding:8px 4px 7px;border-bottom:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:3px;
   font-size:11.5px;font-weight:650;color:var(--muted);cursor:pointer}
 nav button svg{width:22px;height:22px}
@@ -191,10 +191,6 @@ nav button.sos{color:var(--red)}
 .dist:last-child{border-bottom:0}
 .dist a{flex:none;font-size:14px;padding:7px 12px;min-height:36px}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
-.map{height:360px;border-radius:14px;overflow:hidden;border:1px solid var(--line);margin-top:10px;background:var(--line);z-index:0}
-.leaflet-container{font:inherit}
-.leaflet-popup-content{margin:10px 12px;font-size:14px;line-height:1.4}
-.leaflet-popup-content b{font-size:15px}
 .pl{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}
 .pl:last-child{border-bottom:0}
 .pl .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:2px}
@@ -225,21 +221,19 @@ details.acc>.in{padding:6px 16px 12px}
 .hist a{color:var(--blue)}
 .lv{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.lv:last-child{border-bottom:0}.lv b{font-size:15px}.lv .d{color:var(--muted);font-size:13px;margin-top:2px}
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 </head>
 <body>
 
 <header><div class="wrap" style="position:relative">
   <button class="sos-top" data-sos aria-label="Emergência: pedir ajuda">SOS</button>
   <h1>São Tomé</h1>
-  <p><span id="hello"></span>12 a 30 de novembro · São Marçal</p>
+  <p><span id="hello"></span>Regresso · 29 e 30 de novembro</p>
 </div></header>
 <nav><div class="in">
   <button data-go="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
   <button data-go="viagem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14 3 11l1-2 8 1 5-5a2 2 0 0 1 3 3l-5 5 1 8-2 1-3-7-3 3v3l-2 1-1-4-4-1 1-2h3z"/></svg>Viagem</button>
   <button data-go="problema" class="sos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg>Problema</button>
   <button data-go="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Seguro</button>
-  <button data-go="stp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3"/><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/></svg>São Tomé</button>
 </div></nav>
 
 <main class="wrap">
@@ -304,28 +298,24 @@ details.acc>.in{padding:6px 16px 12px}
 
 <!-- VIAGEM -->
 <section class="view" id="v-viagem">
-  <h2 style="margin-top:6px">Antes de sair <small id="cl-count"></small></h2>
-  <div class="bar" style="margin:0 2px 10px"><i id="cl-bar"></i></div>
-  <div id="checklist"></div>
-
-  <h2>Lembretes no telemóvel</h2>
-  <div class="card">
-    <p style="margin-top:0">Põe alarmes no Calendário para os momentos importantes: chegar ao aeroporto, ir para a porta, Transferências em Luanda, esperar pelas malas, o repelente ao fim da tarde e, <b>todos os dias às 10:00 em São Tomé, abrir o guia</b> (um toque no link do lembrete regista onde estão). Tocam mesmo sem internet e com o guia fechado.</p>
-    <a class="btn p w" href="lembretes.ics" id="ics-btn">Adicionar lembretes ao calendário</a>
-    <a class="btn w" href="lembrete-diario.ics" id="ics-d" style="margin-top:8px">Já os adicionei antes: só o lembrete diário</a>
-    <p class="small muted" style="margin:10px 0 0">No iPhone, abram no <b>Safari</b> e carreguem em <b>Adicionar tudo</b>. Façam isto só uma vez, senão os lembretes ficam repetidos. Se a TAAG mudar a hora de um voo, os lembretes não mudam sozinhos.</p>
-  </div>
-
-  <h2>Passo a passo <small>O que fazer em cada voo, por ordem. Vão marcando</small></h2>
+  <h2 style="margin-top:6px">Passo a passo <small>O que fazer hoje, por ordem. Vão marcando</small></h2>
   <div id="pp"></div>
 
   <h2>Voos <small>Toca num voo para ver terminal, avião e estado em direto</small></h2>
   <div id="flights"></div>
 
-  <h2>Escalas em Luanda</h2>
+  <h2>Escala em Luanda</h2>
   <div class="card">
-    <p style="margin-top:0"><b>Ida:</b> espera longa. Fiquem juntos no aeroporto: com passaporte de São Tomé pode não ser possível sair sem visto angolano.</p>
-    <p style="margin-bottom:0"><b>Volta:</b> só 2h20. Se o voo de São Tomé atrasar mais de 1h30, há risco de perder o de Lisboa. Os 4 voos são da mesma reserva, por isso é a TAAG que tem de vos pôr no seguinte.</p>
+    <p style="margin:0">Só 2h20. Se o voo de São Tomé atrasar mais de 1h30, há risco de perder o de Lisboa. Os 4 voos são da mesma reserva, por isso é a TAAG que tem de vos pôr no seguinte. Fiquem juntos: com passaporte de São Tomé pode não ser possível sair do aeroporto.</p>
+  </div>
+
+  <h2>Últimas dobras <small>Em Portugal não se trocam: gastem-nas antes do aeroporto</small></h2>
+  <div class="card">
+    <div class="conv">
+      <label><span>Euros</span><input type="number" inputmode="decimal" id="eur" value="10"></label>
+      <label><span>Dobras (STN)</span><input type="number" inputmode="decimal" id="stn"></label>
+    </div>
+    <p class="small muted">Câmbio fixo: 1€ = 24,5 dobras.</p>
   </div>
 </section>
 
@@ -375,49 +365,6 @@ details.acc>.in{padding:6px 16px 12px}
   </div>
 </section>
 
-<!-- SÃO TOMÉ -->
-<section class="view" id="v-stp">
-  <div class="seg" role="tablist">
-    <button class="on" data-seg="guia">Guia</button>
-    <button data-seg="mapa">Mapa e passeios</button>
-  </div>
-
-  <div id="stp-guia">
-    <h2>Visto <small>Só para passaporte português</small></h2>
-    <div class="card" id="visa"></div>
-
-    <h2>Saber antes</h2>
-    <div id="info"></div>
-
-    <h2>Poupar dados no iPhone <small id="pd-count"></small></h2>
-    <p class="lead">Façam isto em casa, antes de partir, com wifi. Quanto mais marcarem, mais dura o pacote. No iOS 18, as definições de cada app estão em <b>Definições → Apps → nome da app</b>.</p>
-    <div id="pd"></div>
-
-    <h2>Euros e dobras</h2>
-    <div class="card">
-      <div class="conv">
-        <label><span>Euros</span><input type="number" inputmode="decimal" id="eur" value="10"></label>
-        <label><span>Dobras (STN)</span><input type="number" inputmode="decimal" id="stn"></label>
-      </div>
-      <p class="small muted">Câmbio fixo: 1€ = 24,5 dobras.</p>
-    </div>
-  </div>
-
-  <div id="stp-mapa" hidden>
-    <p class="lead">São Marçal é um bairro residencial a 2 km do centro. Para passear vai-se à cidade ou de táxi pela ilha.</p>
-    <div class="card">
-      <div class="row">
-        <button class="btn p" id="map-me">Onde estou</button>
-        <button class="btn" id="map-home">São Marçal</button>
-      </div>
-      <div id="youare"></div>
-      <div class="map" id="map"><div class="small muted" style="padding:16px">O mapa precisa de internet.</div></div>
-      <p class="small muted" style="margin:8px 0 0">Posições aproximadas. O botão "Ir" abre o caminho certo no Google Maps.</p>
-    </div>
-    <h2 id="places-h">O que visitar</h2>
-    <div class="card" id="places"></div>
-  </div>
-</section>
 </main>
 
 
@@ -498,15 +445,15 @@ var S={
   agora:['<b>Não saias da zona das malas.</b> Vai ao balcão de bagagem perdida antes de passar a porta',
          'Faz a reclamação, chama-se <b>PIR</b>. Dá o talão da mala (costuma vir colado no cartão de embarque)',
          'Pede cópia do PIR e anota o <b>número do processo</b>',
-         'Dá a morada em São Marçal e um telefone local para a entrega',
+         'Dá a morada de casa em Portugal e o teu telefone para a entrega',
          'Compra só o essencial (roupa, higiene) e <b>guarda as faturas</b>',
          'Abre incidente na app Heymondo com o PIR e as faturas',
          'Manda email à TAAG com o número do processo'],
   nao:['Sair do aeroporto sem o PIR. Depois é quase impossível provar','Deitar fora talões ou faturas','Comprar coisas caras. Só pagam o essencial','Esperar: à TAAG tens <b>21 dias</b> para reclamar de atraso'],
   guarda:['PIR com número do processo','Talão da mala','Cartão de embarque','Faturas das compras'],
   seguro:'Mala atrasada: devolvem o que gastaste em coisas básicas, com faturas (horas e valor máximo no PDF da apólice). Perdida de vez: o valor das coisas até 1.500€. É reembolso, não um prémio.',
-  real:'Em agosto de 2026, num TAAG Luanda–São Tomé, de 6 malas de um grupo só chegaram 2, e uma das que ficou tinha medicação. Noutro Luanda–Lisboa, 6 dias depois as malas ainda não tinham chegado.',
-  msg:'Boa tarde. Viajei no voo TAAG ___ de ___ para ___ no dia ___ e a minha mala não foi entregue. Número do processo (PIR): ___. Peço informação sobre a localização e a entrega na morada: ___, São Marçal, São Tomé. Telefone: ___. Obrigado.',
+  real:'Num TAAG Luanda–Lisboa, 6 dias depois as malas ainda não tinham chegado. Por isso a medicação vai sempre na mochila.',
+  msg:'Boa tarde. Viajei no voo TAAG ___ de ___ para ___ no dia ___ e a minha mala não foi entregue. Número do processo (PIR): ___. Peço informação sobre a localização e a entrega na morada: ___. Telefone: ___. Obrigado.',
   msgTo:'Para a TAAG'},
  estragada:{t:'Mala estragada ou faltam coisas',s:'Chegou, mas danificada',ic:'dmg',
   agora:['Abre e verifica a mala <b>ainda no aeroporto</b>','Tira fotos ao estrago antes de sair','Reclama no balcão de bagagem e pede comprovativo','Manda reclamação escrita à TAAG em menos de <b>7 dias</b>'],
@@ -520,9 +467,9 @@ var S={
   agora:['Pede ao balcão da TAAG <b>declaração escrita</b> do atraso, com horas e motivo','Pede refeições, e hotel e transporte se passar a noite','Se recusarem, pede a recusa por escrito','Guarda cartões de embarque e faturas','Se passar de <b>6 horas</b>, abre incidente na app Heymondo'],
   nao:['Sair da porta de embarque sem saber o que se passa','Assinar papéis a desistir de reclamar','Pagar hotel caro por tua conta sem falar com a TAAG ou o seguro'],
   guarda:['Declaração do atraso','Cartões de embarque','Faturas de comida, hotel, táxi'],
-  extra:'<p><b>Na ida (sai de Lisboa)</b> aplica-se a lei europeia: refeições, e hotel se passar para o dia seguinte. Se chegarem a São Tomé mais de 3 horas atrasados por culpa da TAAG, podem ter direito até 600€ cada, e o AirHelp do seguro reclama por vocês.</p><p><b>No regresso</b> não há lei europeia (TAAG e partida de fora da UE). Vale o seguro.</p>',
+  extra:'<p>No regresso não há lei europeia (TAAG e partida de fora da UE). Vale o seguro. Se o DT511 atrasar mais de 1h30, a ligação em Luanda fica em risco: vejam também "Perdemos a ligação em Luanda".</p>',
   seguro:'Com mais de <b>6 horas</b>: hotel, comida e transporte que pagaram, até 1.500€, com faturas e declaração da TAAG. É onde as seguradoras mais recusam, guardem tudo.',
-  real:'A 1 de maio de 2026 o DT510, o vosso Luanda–São Tomé, saiu mais de 10 horas atrasado e os passageiros dizem que não houve comida nem informação. Levem água e comida na mochila.',
+  real:'A TAAG tem tido atrasos de várias horas entre São Tomé e Luanda, por vezes sem comida nem informação. Levem água e comida na mochila.',
   msg:'Boa tarde. O voo TAAG ___ do dia ___ (partida prevista ___) saiu às ___, com ___ horas de atraso. Peço declaração escrita do atraso e do motivo, e reembolso das despesas (faturas em anexo). Reserva: ___. Obrigado.',
   msgTo:'Para a TAAG'},
  ligacao:{t:'Perdemos a ligação em Luanda',s:'Regresso, a escala de 2h20',ic:'link',hot:1,
@@ -537,7 +484,7 @@ var S={
   agora:['Peçam o próximo voo disponível sem custo','Peçam declaração escrita do cancelamento ou da recusa','Peçam hotel e refeições se tiverem de esperar','Avisem-me e abram incidente na app'],
   nao:['Aceitar vales ou créditos sem saber que voo vos dão','Assinar desistência de direitos'],
   guarda:['Declaração da TAAG','Cartões de embarque','Faturas'],
-  seguro:'Overbooking ou cancelamento à última hora dão indemnização pelo seguro, dentro dos 1.500€. Saída de Lisboa: AirHelp para reclamar à TAAG.',
+  seguro:'Overbooking ou cancelamento à última hora dão indemnização pelo seguro, dentro dos 1.500€.',
   msg:'Boa tarde. O voo TAAG ___ do dia ___ foi cancelado / recusaram-nos o embarque. Reserva: ___. Pedimos lugar no próximo voo, assistência e declaração escrita. Obrigado.',
   msgTo:'Para a TAAG'},
  doente:{t:'Doença ou acidente',s:'O mais importante do seguro',ic:'med',hot:1,
@@ -563,21 +510,6 @@ var S={
   seguro:'O plano cobre despesas de tratar documentos perdidos ou roubados, dentro das outras coberturas de assistência. Guarda as faturas.',
   msg:'Leonardo, perdi o passaporte / foi roubado. Já fiz queixa: sim / não.',
   msgTo:'Para mim'},
- internet:{t:'A internet do cartão parou',s:'Antes do fim do pacote',ic:'wifi',
-  agora:['Desliguem e voltem a ligar o telemóvel. Depois liguem e desliguem o modo de avião',
-   'Vejam se os dados estão na linha da {OP}: <b>Definições → Dados móveis → Dados móveis</b>',
-   'Vejam quanto saldo de dados resta: {SALDO}. Se não funcionar, perguntem na loja',
-   '<b>Saldo a zero:</b> os dados acabaram, que é o mais comum. Comprem outro pacote numa loja ou quiosque da {OP} e vejam a secção <b>Poupar dados</b> em São Tomé → Cartão de internet',
-   '<b>Ainda há saldo e não funciona:</b> vão a uma loja da {OP} com o passaporte e o recibo e peçam para verem o cartão',
-   'Tirem uma captura de ecrã do saldo e guardem o recibo, para poderem reclamar',
-   'Se a loja não resolver, peçam para fazer <b>reclamação por escrito</b> e fiquem com uma cópia',
-   'Até resolver, usem wifi (casa, cafés, restaurantes) e avisem o Leonardo'],
-  nao:['Ligar os dados do cartão português: o roaming fora da Europa é caríssimo','Comprar pacotes uns atrás dos outros sem perceber porque acabam','Deitar fora o recibo do cartão e do pacote'],
-  guarda:['Recibo do cartão e do pacote','Captura de ecrã do saldo','Número do cartão {OP}'],
-  seguro:'O seguro não cobre internet nem telemóvel sem dados. É um assunto entre vocês e a {OP}.',
-  real:'{REAL}',
-  msg:'Boa tarde. Comprei no dia ___ um cartão {OP} com o pacote {PACOTE} de ___ GB por 30 dias (recibo em anexo). No dia ___ a internet deixou de funcionar. Saldo indicado: ___. Peço que verifiquem e reponham o serviço. Número do cartão: ___. Obrigado.',
-  msgTo:'Para a {OP}, na loja ou por escrito'},
  seguranca:{t:'Não deixam passar uma coisa',s:'Na segurança ou no check-in',ic:'bag',
   agora:['Mantenham a calma e perguntem ao funcionário <b>o que é</b> e <b>porquê</b>',
    '<b>Líquido com mais de 100 ml</b> (água, perfume, creme): ou deitam fora ou, se o check-in ainda estiver aberto, voltam ao balcão da TAAG e despacham-no na mala',
@@ -585,7 +517,7 @@ var S={
    '<b>Powerbank ou bateria na mala de porão:</b> chamam-vos, ou não deixam embarcar a mala. Vão ao sítio que indicarem, tirem o powerbank e levem-no na mochila',
    '<b>Mala com peso a mais no check-in:</b> passem coisas para a mochila de mão, ou paguem o excesso no balcão',
    '<b>Tesoura, canivete ou ferramenta na mochila:</b> ou fica, ou voltam ao check-in e despacham-na (só se ainda houver tempo)',
-   '<b>Compras no free shop de Lisboa</b> (perfumes, bebidas): em Luanda há segurança outra vez. Peçam que fique no <b>saco selado</b> com o recibo lá dentro e não o abram até São Tomé',
+   '<b>Compras no free shop</b> (perfumes, bebidas): em Luanda pode haver segurança outra vez. Peçam que fique no <b>saco selado</b> com o recibo lá dentro e não o abram até Lisboa',
    'Se já passaram a segurança, <b>não dá para voltar atrás</b>. Avaliem se vale a pena ou deixem ficar',
    'Vejam a hora: o embarque fecha 20 minutos antes do voo. Não percam o avião por uma coisa pequena'],
   nao:['Discutir com os agentes de segurança','Deixar a medicação para trás sem tentar mostrar a receita','Voltar ao check-in quando falta pouco para o embarque fechar'],
@@ -594,21 +526,14 @@ var S={
   msg:'Leonardo, na segurança não deixaram passar ___. Fizemos ___. Está tudo bem, vamos para a porta.',
   msgTo:'Para mim'}
 };
-var SI_T=S.internet;
 
 /* ---------- navegação ---------- */
-var views=['inicio','viagem','problema','seguro','stp'];
+var views=['inicio','viagem','problema','seguro'];
 function go(v){
   views.forEach(function(x){$('#v-'+x).classList.toggle('on',x===v)});
   document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.go===v)});
   window.scrollTo(0,0);store.set('view',v);log('separador',v);
-  if(v==='stp'&&!$('#stp-mapa').hidden)setTimeout(initMap,50);
 }
-document.addEventListener('click',function(e){var b=e.target.closest('[data-seg]');if(!b)return;
-  var m=b.dataset.seg==='mapa';$('#stp-guia').hidden=m;$('#stp-mapa').hidden=!m;
-  document.querySelectorAll('[data-seg]').forEach(function(x){x.classList.toggle('on',x===b)});
-  if(m){log('mapa','aberto');setTimeout(function(){initMap();if(map)map.invalidateSize()},60)}
-});
 document.addEventListener('click',function(e){
   var g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   var c=e.target.closest('[data-copy]');if(c){copy(c.dataset.copy);return}
@@ -620,13 +545,7 @@ document.addEventListener('click',function(e){
 /* ---------- fase da viagem ---------- */
 function d(s){return new Date(s)}
 var EV=[
- ['2026-11-12T19:30:00Z','Chegar ao aeroporto de Lisboa, Terminal 1','3 h antes','lis'],
- ['2026-11-12T22:30:00Z','Parte o DT653 Lisboa → Luanda','','lis'],
- ['2026-11-13T05:05:00Z','Chegam a Luanda','espera longa no aeroporto','lad'],
- ['2026-11-13T15:15:00Z','Parte o DT510 Luanda → São Tomé','confirmem a hora, pode ser 10:30','lad'],
- ['2026-11-13T17:30:00Z','Chegam a São Tomé','cartão SIM, táxi para São Marçal','stp'],
- ['2026-11-16T12:00:00Z','Visto tratado no SMF (se não saiu online)','passaporte português, antes do dia 27','stp'],
- ['2026-11-27T23:59:00Z','Último dia sem visto (passaporte português)','','stp'],
+ ['2026-11-29T09:00:00Z','Confirmar a hora do voo em flytaag.com','gerir reserva','stp'],
  ['2026-11-29T15:20:00Z','Sair para o aeroporto de São Tomé','3 h antes','stp'],
  ['2026-11-29T18:20:00Z','Parte o DT511 São Tomé → Luanda','','stp'],
  ['2026-11-29T20:35:00Z','Chegam a Luanda','só 2h20 para a ligação','lad'],
@@ -637,8 +556,6 @@ var TZ={lis:'Europe/Lisbon',lad:'Africa/Luanda',stp:'Africa/Sao_Tome'};
 var hereZone=null;
 function zoneNow(now){
   if(hereZone)return hereZone;
-  if(now<d('2026-11-13T05:05:00Z'))return 'lis';
-  if(now<d('2026-11-13T15:15:00Z'))return 'lad';
   if(now<d('2026-11-29T18:20:00Z'))return 'stp';
   if(now<d('2026-11-29T22:55:00Z'))return 'lad';
   return 'lis';
@@ -657,19 +574,15 @@ function phase(){
     h='<span class="pill n">Viagem terminada</span><div class="big" style="margin-top:6px">Bem-vindos a casa</div><p class="small muted">Febre nas próximas semanas: médico, e digam que estiveram em São Tomé.</p>';
   }else{
     var e=EV[nx],ms=e.t-now,s=Math.floor(ms/1000),dd=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mi=Math.floor(s%3600/60),se=s%60;
-    var pill=now<EV[1].t?'<span class="pill a">Antes de partir</span>':(now<EV[4].t?'<span class="pill g">A caminho</span>':(now<EV[8].t?'<span class="pill g">Em São Tomé</span>':'<span class="pill g">Regresso</span>'));
+    var pill=now<EV[1].t?'<span class="pill a">Último dia em São Tomé</span>':'<span class="pill g">A caminho de casa</span>';
     h=pill+'<div class="small muted" style="margin-top:8px">Próximo</div><div style="font-weight:700;font-size:18px;line-height:1.25">'+e.w+'</div>'+
       '<div class="cd">'+(dd?dd+'<small>d</small>':'')+p2(hh)+'<small>h</small>'+p2(mi)+'<small>m</small>'+p2(se)+'<small>s</small></div>'+
       '<div class="small muted">'+fmtT(e.t,e.z)+' hora de '+ZN[e.z]+(e.n?' · '+e.n:'')+'</div>';
-    if(now>=EV[4].t&&now<EV[8].t){
-      var n=Math.floor((now-d('2026-11-13T00:00:00Z'))/864e5)+1;
-      h+='<div class="bar" style="margin-top:12px"><i style="width:'+Math.min(100,n/17*100)+'%"></i></div><div class="small muted">Dia '+n+' de 17 em São Tomé</div>';
-    }
     h+='<div class="tl">';
     var from=showAll?0:Math.max(0,nx-1),to=showAll?EV.length:Math.min(EV.length,nx+4);
     for(i=from;i<to;i++){var x=EV[i],done=x.t<=now,cls=done?'done':(i===nx?'now':'');
       h+='<div class="ev '+cls+'"><span class="t">'+fmtT(x.t,x.z)+'<br><span style="font-size:11px">'+ZN[x.z]+'</span></span><span class="w">'+x.w+'</span><span class="r">'+(done?'':rel(x.t-now))+'</span></div>'}
-    h+='</div><button class="tlmore" id="tlmore">'+(showAll?'Mostrar menos':'Ver a viagem toda')+'</button>';
+    h+='</div><button class="tlmore" id="tlmore">'+(showAll?'Mostrar menos':'Ver o regresso todo')+'</button>';
   }
   el.innerHTML=h;
   var b=$('#tlmore');if(b)b.onclick=function(){showAll=!showAll;phase()};
@@ -679,79 +592,10 @@ function phase(){
 }
 
 /* ---------- localização ---------- */
-var PL=[
- ['Aeroporto de São Tomé',0.37806,6.71222,'stp','Aeroporto+Internacional+de+São+Tomé'],
- ['São Marçal',0.319,6.7364,'stp','São+Marçal,+São+Tomé'],
- ['Hospital Ayres de Menezes',null,null,'stp','Hospital+Dr.+Ayres+de+Menezes,+São+Tomé'],
- ['Aeroporto de Lisboa',38.7742,-9.1342,'lis','Aeroporto+Humberto+Delgado+Terminal+1']
-];
 function km(a,b,c,e){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(e-b)*r,q=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(q))}
 function zoneOf(lat,lon){if(lat>-2&&lat<2.5&&lon>5.5&&lon<8)return 'stp';if(lat>-19&&lat<-4&&lon>11&&lon<24.5)return 'lad';if(lat>36&&lat<43&&lon>-10&&lon<-6)return 'lis';return null}
-function maps(q,lat,lon){return 'https://www.google.com/maps/dir/?api=1'+(lat!=null?'&origin='+lat+','+lon:'')+'&destination='+q}
-/* ---------- checklist ---------- */
-var CL=[
- ['#','Documentos'],
- ['pass','Passaportes','O português e o de São Tomé, válidos por mais 6 meses'],
- ['vac','Certificado da febre amarela','Livrinho amarelo, São Tomé pede à entrada'],
-  ['evisa','Visto pedido online (passaporte português)','smf.st/evisa, e guardar o comprovativo'],
- ['bil','Reserva dos voos guardada (e impressa se der)','À entrada em São Tomé podem pedir o bilhete de regresso'],
- ['cop','Fotos dos passaportes e do certificado','No telemóvel e enviadas para o vosso email'],
- ['pdf','PDF da apólice no telemóvel','Para abrir sem internet'],
- ['app','App Heymondo com sessão iniciada',''],
- ['mor','Morada exata em São Marçal no telemóvel','Pedem nas malas, no SMF e em emergências'],
- ['#','Aeroporto'],
- ['chk','Check-in feito ou chegar 3 h antes','Voo internacional, 12 nov às 22:30'],
- ['liq','Líquidos da mochila em frascos até 100 ml','Num saco transparente'],
- ['peso','Peso das malas confirmado na reserva','Excesso no balcão sai caro'],
- ['talao','Fotos dos cartões de embarque e dos talões das malas','Se uma mala não aparecer, o talão é a prova'],
- ['pes','Cada mala de porão pesada em casa, até 23 kg, e as de mão medidas','Excesso no balcão sai caro'],
- ['#','Dinheiro'],
- ['eur','Euros em notas, divididos por sítios','Lá é quase tudo a dinheiro'],
- ['visa','Cartão Visa','Os poucos multibancos de lá aceitam sobretudo Visa'],
- ['#','Saúde'],
- ['med','Medicação na mochila de mão','Nunca no porão'],
- ['farm','Farmácia básica','Paracetamol, antidiarreico, sais de hidratação, pensos, protetor solar'],
- ['mal','Antimalárico, se o médico receitou','Começar e acabar como mandaram'],
- ['rep','Repelente e roupa comprida leve','Para o fim da tarde e a noite'],
- ['#','Mala'],
- ['muda','Muda de roupa e higiene na mochila','Para 2 dias, se a mala não chegar'],
- ['comer','Água e comida para a espera em Luanda','10 horas de escala na ida'],
- ['fotos','Fotos às malas e ao que levam','Prova o valor se se perderem'],
- ['etiq','Etiqueta com nome e telefone','Dentro e fora das malas'],
- ['chuva','Impermeável leve','Novembro é época de chuvas'],
- ['#','Telemóvel'],
- ['roam','Dados móveis do cartão português desligados','Roaming fora da Europa é caríssimo. Usem wifi ou cartão local'],
- ['pw','Powerbank carregado, na mochila de mão','Proibido na mala de porão. E há cortes de luz'],
- ['ics','Lembretes no calendário','Viagem, Lembretes no telemóvel: um toque e ficam os alarmes todos'],
- ['pdi','Poupar dados no iPhone','São Tomé, Poupar dados no iPhone: fazer em casa, com wifi'],
- ['off','Abrir este guia uma vez com internet, já hoje','Fica guardado e depois abre sem rede: no avião, em Luanda e em São Tomé'],
- ['nome','Nome escrito no guia (Início → Segurança)','Assim o Leonardo sabe quem registou a localização'],
- ['home','Guia guardado no ecrã principal: Partilhar → Adicionar ao ecrã principal','Para abrir sem internet'],
- ['enc','Partilha de localização ligada na app Encontrar','Se perderem o telemóvel, vês onde está'],
- ['reg','Registar onde estou feito uma vez, com wifi','Confirma que a localização chega ao Leonardo'],
- ['mapa','Mapa offline de São Tomé','Rede fraca fora da cidade'],
- ['con','Contactos importantes guardados também em papel','Se o telemóvel morrer ou for roubado']
-];
-var CLN=CL.filter(function(c){return c[0]!=='#'}).length;
-var clOpen=null;
-function renderCL(){
-  var st=getChecks('cl'),done=0,groups=[],g=null;
-  CL.forEach(function(c){if(c[0]==='#'){g={t:c[1],items:[]};groups.push(g)}else g.items.push(c)});
-  if(clOpen===null){clOpen={};var first=true;groups.forEach(function(x){var all=x.items.every(function(c){return st[c[0]]});if(!all&&first){clOpen[x.t]=true;first=false}})}
-  else{document.querySelectorAll('#checklist details').forEach(function(d){clOpen[d.dataset.g]=d.open})}
-  var h='';
-  groups.forEach(function(x){
-    var n=x.items.filter(function(c){return st[c[0]]}).length;done+=n;var all=n===x.items.length;
-    h+='<details class="acc" data-g="'+x.t+'"'+(clOpen[x.t]?' open':'')+'><summary><b>'+x.t+'</b><span class="pill '+(all?'g':'n')+'">'+(all?'Feito':n+' de '+x.items.length)+'</span></summary><div class="in">'+
-      x.items.map(function(c){var on=!!st[c[0]];return '<div class="check'+(on?' done':'')+'" role="checkbox" tabindex="0" aria-checked="'+on+'" data-cl="'+c[0]+'"><span class="box"></span><span class="txt">'+c[1]+(c[2]?'<small>'+c[2]+'</small>':'')+'</span></div>'}).join('')+'</div></details>'});
-  $('#checklist').innerHTML=h;$('#cl-count').textContent=done+' de '+CLN+' coisas tratadas';$('#cl-bar').style.width=(done/CLN*100)+'%';
-}
-$('#checklist').addEventListener('click',function(e){var c=e.target.closest('[data-cl]');if(!c)return;var st=getChecks('cl');st[c.dataset.cl]=!st[c.dataset.cl];setChecks('cl',st);renderCL();log('checklist',(CL.filter(function(x){return x[0]===c.dataset.cl})[0]||[])[1]+(st[c.dataset.cl]?' · feito':' · desmarcado'))});
-
 /* ---------- voos ---------- */
 var FL=[
- ['DT653','DTA653','Lisboa → Luanda','12 nov 22:30 → 13 nov 06:05','2026-11-12T22:30:00Z','2026-11-13T05:05:00Z','Sai do <b>Terminal 1</b> de Lisboa · chega ao aeroporto novo de Luanda (<b>NBJ</b>, Dr. António Agostinho Neto) · Boeing 787-10 · cerca de 7h30'],
- ['DT510','DTA510','Luanda → São Tomé','13 nov 16:15 → 17:30','2026-11-13T15:15:00Z','2026-11-13T17:30:00Z','Sai do aeroporto NBJ de Luanda · chega a São Tomé (TMS) · cerca de 2h'],
  ['DT511','DTA511','São Tomé → Luanda','29 nov 18:20 → 21:35','2026-11-29T18:20:00Z','2026-11-29T20:35:00Z','Sai de São Tomé (TMS) · chega ao NBJ de Luanda · cerca de 2h15'],
  ['DT650','DTA650','Luanda → Lisboa','29 nov 23:55 → 30 nov 07:10','2026-11-29T22:55:00Z','2026-11-30T07:10:00Z','Sai do NBJ de Luanda · chega ao <b>Terminal 1</b> de Lisboa · costuma ser Boeing 777-300ER · cerca de 7h40']
 ];
@@ -772,76 +616,32 @@ function renderFL(){
       '<p style="margin:8px 0">'+f[6]+'</p><p class="small muted" style="margin:0 0 8px">Voo '+f[0]+' · estado em direto (precisa de internet):</p>'+
       '<div class="row"><a class="btn" href="https://www.flightradar24.com/data/flights/'+f[0].toLowerCase()+'" target="_blank" rel="noopener">Flightradar24</a>'+
       '<a class="btn" href="https://www.flightaware.com/live/flight/'+f[1]+'" target="_blank" rel="noopener">FlightAware</a></div></div></details>'});
-  $('#flights').innerHTML='<div class="verdict m" style="margin:0 0 10px"><b>Confirmem os horários na TAAG</b>A TAAG muda horários com frequência e há sites a mostrar o Luanda–São Tomé às 10:30. Vejam em flytaag.com, em gerir reserva, antes de cada voo.</div>'+h+'<p class="small muted" style="margin:10px 2px 0">Horas locais. Lisboa e São Tomé têm a mesma hora, Luanda tem mais 1 h.</p>';
+  $('#flights').innerHTML='<div class="verdict m" style="margin:0 0 10px"><b>Confirmem os horários na TAAG</b>A TAAG muda horários com frequência. Vejam em flytaag.com, em gerir reserva, antes de sair para o aeroporto.</div>'+h+'<p class="small muted" style="margin:10px 2px 0">Horas locais. Lisboa e São Tomé têm a mesma hora, Luanda tem mais 1 h.</p>';
 }
 
-$('#ics-btn').addEventListener('click',function(){log('lembretes','adicionou ao calendário')});$('#ics-d').addEventListener('click',function(){log('lembretes','adicionou o diário')});
 /* ---------- passo a passo ---------- */
 /* cada passo: [o que fazer, explicação que abre em "Explicar"] */
 var PP=[
- {id:'lis1',t:'1. Aeroporto de Lisboa',s:'12 nov · chegar às 19:30 ao Terminal 1',fim:'2026-11-12T22:30:00Z',
-  p:[['Chegar ao <b>Terminal 1</b> às 19:30, 3 horas antes do voo','O Terminal 1 é o principal do aeroporto de Lisboa (o Terminal 2 é só de companhias baratas). De táxi ou Uber digam <b>"Partidas, Terminal 1"</b>. Três horas parece muito, mas o balcão da TAAG costuma ter fila e fecha 1 hora antes do voo.'],
-     ['Ir ao balcão da <b>TAAG</b> com os passaportes, o certificado da febre amarela e o comprovativo do visto','Logo à entrada das Partidas há ecrãs grandes. Procurem o voo <b>DT653 Luanda</b>: ao lado aparece o número dos balcões (por exemplo "Check-in 61–68"). Lá pesam as malas, ficam com elas e dão-vos os cartões de embarque. Podem pedir lugares juntos.'],
-     ['Ao despachar as malas, ver se a etiqueta diz <b>TMS</b> (São Tomé). Assim só as voltam a ver em São Tomé','A etiqueta é a tira de papel que colam na asa da mala, com um código de barras e 3 letras grandes: o destino final. <b>TMS</b> é São Tomé. Se disser LAD ou NBJ (Luanda), peçam para corrigir, senão em Luanda têm de ir buscar as malas e despachá-las outra vez.'],
-     ['Pedir os <b>dois cartões de embarque</b>: Lisboa–Luanda e Luanda–São Tomé. Se só derem um, perguntar onde se levanta o outro em Luanda','O cartão de embarque é o papel (ou código no telemóvel) com o vosso nome, o voo, a porta e o lugar. Sem ele não entram no avião. Como têm dois voos seguidos, o ideal é saírem de Lisboa já com os dois.'],
-     ['<b>Tirar foto aos talões das malas</b> (os autocolantes com código de barras que colam no cartão de embarque ou no passaporte). Guardar os talões em papel até ao fim da viagem','O talão é um autocolante pequeno com o mesmo código de barras da etiqueta da mala. É a única prova de que despacharam aquela mala: se ela não aparecer, o balcão de bagagem pede este número. Uma foto de cada talão, e guardem também o papel.'],
-     ['Tirar foto aos cartões de embarque','Se perderem o papel ou o telemóvel ficar sem bateria, a foto ajuda no balcão. A TAAG e o seguro também pedem o cartão de embarque para qualquer reclamação de atraso.'],
-     ['Segurança: líquidos no saco transparente, telemóveis e computador fora da mochila','É onde as mochilas passam por uma máquina de raio-X e vocês por um pórtico. Tirem dos bolsos telemóveis, chaves, moedas e cinto. Ponham num tabuleiro o saco dos líquidos, os telemóveis, tablets e o computador. Garrafas de água cheias não passam: bebam antes ou levem a garrafa vazia.'],
-     ['Controlo de passaportes','É um balcão com um polícia (ou máquinas automáticas) que vê o passaporte e regista que estão a sair da Europa. Fica depois da segurança, a caminho das portas. Mostrem o passaporte português. Pode ter fila: passem por aqui primeiro e só depois vão às lojas ou comer.'],
-     ['Ver a porta no ecrã e estar lá <b>45 minutos antes</b>','A porta (em inglês <i>gate</i>) é o sítio por onde se entra para o avião e tem um número, por exemplo "Porta 42". Às vezes vem no cartão de embarque, mas pode mudar: a certa é a que aparece nos <b>ecrãs pendurados</b> por todo o aeroporto. Procurem <b>DT653 Luanda</b> e vejam a coluna "Porta / Gate", depois sigam as placas com esse número. O embarque fecha uns 20 minutos antes do voo.'],
-     ['Avisar o Leonardo que já despacharam as malas','Carreguem no botão verde "Avisar o Leonardo" aqui em baixo: a mensagem já vai escrita.']],
-  sc:[['seguranca','Não deixam passar uma coisa']],
-  wa:'Leonardo, já despachámos as malas em Lisboa e estamos a passar a segurança.'},
- {id:'v1',t:'2. Voo Lisboa → Luanda',s:'DT653 · 22:30 · noite inteira, cerca de 7h30',fim:'2026-11-13T05:05:00Z',
-  p:[['Mochila com documentos e medicação <b>sempre convosco</b>, nunca longe do lugar','A mala de porão vai na barriga do avião e só a voltam a ver no fim. Tudo o que é importante (passaportes, medicação, dinheiro, carregador) vai na mochila, que fica convosco: no compartimento por cima do banco ou debaixo do banco da frente.'],
-     ['Dormir o que der e beber água','O voo é de noite e no dia seguinte têm 10 horas de espera em Luanda. Dão jantar e pequeno-almoço a bordo. Podem pedir água às hospedeiras sempre que quiserem, é de graça.'],
-     ['Antes de sair do avião, ver o bolso do banco e o chão: passaportes, telemóveis, óculos','O bolso do banco da frente é onde mais se esquecem passaportes e telemóveis. Depois de saírem do avião já não deixam voltar lá dentro.'],
-     ['À saída, seguir as placas <b>Transferências / Transfers</b>. <b>Não</b> ir para Chegadas nem para a imigração','Ao sair do avião há placas com dois caminhos: <b>"Chegadas / Arrivals"</b> é para quem fica em Angola, <b>"Transferências / Transfers / Conexões"</b> é para quem apanha outro voo. Vocês seguem Transferências. Se não virem placas, perguntem a um funcionário: "Transferência para São Tomé?"']],
-  nota:'Em Luanda é mais 1 hora. O telemóvel acerta sozinho.'},
- {id:'lad1',t:'3. Escala em Luanda',s:'13 nov · cerca de 10 horas de espera',fim:'2026-11-13T15:15:00Z',
-  p:[['Seguir sempre <b>Transferências</b>. As malas seguem sozinhas para São Tomé, <b>não as vão buscar</b>','Como os voos são todos da mesma reserva, a TAAG passa as malas de um avião para o outro. Vocês não passam pela imigração de Angola nem pelo tapete das malas.'],
-     ['No balcão de transferências da TAAG: mostrar as fotos dos talões e perguntar se as malas estão no voo para São Tomé','É um balcão da TAAG na zona de transferências, com uma placa "Transfer Desk" ou "Transferências". Mostrem os cartões de embarque e as fotos dos talões e perguntem: "As nossas malas seguem para São Tomé?"'],
-     ['Levantar o cartão de embarque do Luanda–São Tomé, se ainda não o têm','Se em Lisboa só vos deram o cartão do primeiro voo, é neste balcão que imprimem o do Luanda–São Tomé. Sem ele não passam para a porta.'],
-     ['Ficar <b>juntos</b> e não sair do aeroporto','Com passaporte de São Tomé pode não ser possível sair do aeroporto sem visto angolano. E se se separarem é difícil encontrarem-se, porque a rede pode não dar. Se alguém for à casa de banho, combinem um sítio onde se encontram.'],
-     ['Comer, beber e carregar os telemóveis (powerbank)','No aeroporto é tudo caro e podem só aceitar kwanzas ou dólares, por isso levaram comida. Procurem tomadas perto das portas ou usem o powerbank.'],
-     ['Avisar o Leonardo que chegaram bem a Luanda (wifi do aeroporto)','Nas definições do telemóvel, em Wi-Fi, liguem à rede do aeroporto e abram o WhatsApp. Não liguem os dados móveis do cartão português: o roaming fora da Europa é caríssimo.'],
-     ['Ver no ecrã a porta do <b>DT510</b> e se a hora mudou','Nos ecrãs procurem <b>DT510 São Tomé</b>. A porta pode só aparecer 1 a 2 horas antes. Vejam também a coluna "Estado / Status": "Atrasado / Delayed" com a hora nova, ou "Embarque / Boarding" quando já estão a entrar.'],
-     ['Estar na porta 1 hora antes do voo','O voo das 16:15 é na hora de Luanda, que é mais 1 hora do que em Lisboa. O relógio do telemóvel já deve mostrar a hora de Luanda.']],
-  nota:'Se em Lisboa disseram que as malas ficam em Luanda, aí sim têm de as ir buscar. Perguntem no balcão de transferências antes de fazer qualquer coisa.',
-  wa:'Leonardo, chegámos a Luanda. Estamos na zona de transferências à espera do voo para São Tomé.'},
- {id:'stp1',t:'4. Voo para São Tomé e chegada',s:'DT510 · 13 nov · aterra às 17:30',fim:'2026-11-13T20:00:00Z',
-  p:[['Embarcar com os documentos à mão para a chegada','Ao sair do avião vão logo para a imigração. Ter os papéis já na mão poupa tempo na fila.'],
-     ['Se derem um papel de entrada no avião, preencher com a morada em São Marçal','Às vezes as hospedeiras dão um formulário com nome, passaporte, voo e morada em São Tomé. Preencham no avião. Se não derem, pode ser entregue na fila da imigração.'],
-     ['Imigração: passaporte, certificado da febre amarela e, no passaporte português, o número do visto. <b>O visto paga-se aqui</b>, levem euros à mão','A imigração é o balcão onde um agente do SMF (Serviço de Migração e Fronteiras) vê o passaporte e põe o carimbo de entrada. Pode pedir o livrinho amarelo da febre amarela, o bilhete de regresso e a morada. Com passaporte português, mostrem o número do pedido do visto e paguem ali, em euros.'],
-     ['Ir para o tapete e <b>esperar por todas as malas e mochilas</b>. Contar uma a uma','Depois da imigração vão para a sala das malas. O tapete é a passadeira rolante onde as malas vão aparecendo. Em São Tomé é pequeno, é fácil. Pode demorar: esperem até o tapete parar e não sair mais nada.'],
-     ['Ver se alguma vem estragada ou aberta e tirar foto <b>antes de sair</b>','Rodas partidas, rasgões, fecho aberto, cadeado partido. Se reclamarem depois de sair do aeroporto, é muito mais difícil provar.'],
-     ['Se faltar alguma: <b>não saiam</b>. Balcão de bagagem com os talões e pedir o papel da reclamação (PIR)','O PIR é o papel da reclamação da mala e tem um número de processo. Sem ele, a TAAG e o seguro quase não aceitam a reclamação. O balcão fica na própria sala das malas. Carreguem em "Problema: A mala não apareceu" aqui em baixo para ver todos os passos.'],
-     ['Guardar os talões e os cartões de embarque até voltarem a Lisboa','Se houver problemas com malas ou atrasos, mesmo depois da viagem, são estes papéis que provam tudo.'],
-     ['{SIMSTEP}','O cartão SIM é o chip pequeno do telemóvel. Com um cartão de São Tomé têm internet a preço local, em vez do roaming português, que lá é caríssimo. {SIMSTEPX} O quiosque do aeroporto às vezes não tem cartões: as lojas no centro ficam perto de São Marçal. Levem o <b>passaporte</b>, peçam para pôr o cartão e ativar o pacote ali, e testem a internet antes de sair. Pode demorar até 3 horas a ativar. O <b>WhatsApp continua com o número de sempre</b>. Mandem o número novo ao Leonardo. O passo a passo completo está em <b>São Tomé → Saber antes → Cartão de internet</b>.'],
-     ['Se ninguém vos for buscar: táxi para São Marçal, <b>combinar o preço antes de entrar</b>','Os táxis esperam à saída do aeroporto. São Marçal fica do outro lado da cidade, a 10 a 15 minutos. Os táxis não têm taxímetro: perguntem o preço antes de pôr as malas no carro e só entrem quando estiverem de acordo. Pagam em dobras ou euros; tenham notas pequenas, porque muitas vezes não há troco. Mostrem ao motorista a morada no telemóvel.'],
-     ['Avisar o Leonardo que chegaram','Carreguem no botão verde "Avisar o Leonardo" aqui em baixo.']],
-  sc:[['mala','A mala não apareceu'],['estragada','Mala estragada']],
-  wa:'Leonardo, chegámos a São Tomé! Malas todas connosco.'},
- {id:'stp2',t:'5. Regresso: aeroporto de São Tomé',s:'29 nov · voo às 18:20, chegar às 15:20',fim:'2026-11-29T18:20:00Z',
+ {id:'stp2',t:'1. Aeroporto de São Tomé',s:'29 nov · voo às 18:20, chegar às 15:20',fim:'2026-11-29T18:20:00Z',
   p:[['De manhã, confirmar a hora do voo em flytaag.com (gerir reserva)','A TAAG muda horários com frequência. Em flytaag.com, em "Gerir reserva", escrevam o código da reserva e o apelido e vejam a hora.'],
      ['Gastar ou trocar as dobras antes. Em Portugal não se trocam','A dobra é o dinheiro de São Tomé e fora do país ninguém a troca. Gastem-na ou troquem por euros antes de ir para o aeroporto.'],
      ['Chegar ao aeroporto às <b>15:20</b>, 3 horas antes','O aeroporto de São Tomé é pequeno, mas o check-in pode ser lento e fecha cedo.'],
-     ['No check-in, ver se a etiqueta das malas diz <b>LIS</b> (Lisboa). Assim só as voltam a ver em Lisboa','É como na ida: as 3 letras grandes na etiqueta da mala são o destino final. <b>LIS</b> é Lisboa. Se disser LAD ou NBJ (Luanda), peçam para corrigir.'],
+     ['No check-in, ver se a etiqueta das malas diz <b>LIS</b> (Lisboa). Assim só as voltam a ver em Lisboa','As 3 letras grandes na etiqueta da mala são o destino final. <b>LIS</b> é Lisboa. Se disser LAD ou NBJ (Luanda), peçam para corrigir.'],
      ['Pedir os <b>dois cartões de embarque</b>: São Tomé–Luanda e Luanda–Lisboa','Na volta só têm 2h20 em Luanda. Sair de São Tomé já com os dois cartões evita perder tempo no balcão de transferências.'],
-     ['<b>Tirar foto aos talões das malas</b> e aos cartões de embarque','São talões novos, os da volta. Os de Lisboa já não servem para estas malas.'],
-     ['Imigração e segurança','Na imigração carimbam a saída de São Tomé. Na segurança as mochilas passam pelo raio-X como em Lisboa: líquidos até 100 ml no saco transparente.'],
+     ['<b>Tirar foto aos talões das malas</b> e aos cartões de embarque','São talões novos, os da volta. Os da ida já não servem para estas malas. Se uma mala não aparecer em Lisboa, o talão é a prova.'],
+     ['Imigração e segurança','Na imigração carimbam a saída de São Tomé. Na segurança as mochilas passam pelo raio-X: líquidos até 100 ml no saco transparente.'],
      ['Esperar na porta. Se o voo atrasar mais de 1 hora, avisar o Leonardo','Em São Tomé há poucas portas e os avisos são feitos em voz alta. Se o voo atrasar mais de 1h30, a ligação em Luanda fica em risco: avisem-me logo e vejam "Problema: O voo atrasou".']],
   sc:[['atraso','O voo atrasou'],['seguranca','Não deixam passar uma coisa']],
   wa:'Leonardo, já fizemos o check-in em São Tomé. Malas despachadas até Lisboa.'},
- {id:'lad2',t:'6. Voo para Luanda e escala curta',s:'DT511 · aterra 21:35 · só 2h20 para o voo de Lisboa',fim:'2026-11-29T22:55:00Z',
+ {id:'lad2',t:'2. Voo para Luanda e escala curta',s:'DT511 · aterra 21:35 · só 2h20 para o voo de Lisboa',fim:'2026-11-29T22:55:00Z',
   p:[['Ao aterrar, ir <b>logo</b> para <b>Transferências</b>, sem paragens','Só têm 2h20 e o embarque fecha uns 20 a 30 minutos antes do voo. Nada de lojas nem comida até estarem na porta certa.'],
-     ['As malas seguem sozinhas para Lisboa, <b>não as vão buscar</b>','É como na ida: a TAAG passa as malas para o avião de Lisboa. Não passam pela imigração de Angola.'],
+     ['As malas seguem sozinhas para Lisboa, <b>não as vão buscar</b>','A TAAG passa as malas para o avião de Lisboa. Não passam pela imigração de Angola.'],
      ['Se não têm o cartão de embarque do Luanda–Lisboa, balcão de transferências da TAAG','Só é preciso se em São Tomé vos deram apenas um cartão. Mostrem a reserva e os passaportes.'],
      ['Ver no ecrã a porta do <b>DT650</b> e ir direto para lá','Nos ecrãs procurem <b>DT650 Lisboa</b> e sigam as placas com o número da porta. Primeiro vão à porta e só depois, se sobrar tempo, comprem alguma coisa perto dela.'],
      ['Se perderem o voo: balcão de transferências da TAAG e abrir o problema abaixo','Não comprem bilhete novo. Como é tudo a mesma reserva, a TAAG tem de vos pôr no voo seguinte e dar hotel e comida até lá.']],
   sc:[['ligacao','Perdemos a ligação']],
   wa:'Leonardo, estamos em Luanda, a caminho da porta do voo para Lisboa.'},
- {id:'lis2',t:'7. Voo para Lisboa e chegada',s:'DT650 · 30 nov · aterra às 07:10 no Terminal 1',fim:'2026-11-30T10:00:00Z',
+ {id:'lis2',t:'3. Voo para Lisboa e chegada',s:'DT650 · 30 nov · aterra às 07:10 no Terminal 1',fim:'2026-11-30T10:00:00Z',
   p:[['Dormir o que der e beber água','É outra vez um voo de noite e chegam de manhã.'],
      ['Antes de sair do avião, ver o bolso do banco e o chão','O bolso do banco da frente é onde mais se esquecem passaportes e telemóveis. Depois de saírem já não deixam voltar.'],
      ['Controlo de passaportes','Em Lisboa, antes das malas, há o controlo de fronteira. Com passaporte português podem usar as máquinas automáticas ou a fila <b>"UE / EU"</b>. Quem só tiver passaporte de São Tomé vai à fila <b>"Todos os passaportes / All passports"</b>.'],
@@ -862,7 +662,7 @@ function renderPP(){
     var n=0;x.p.forEach(function(_,i){if(st[x.id+i])n++});
     var all=n===x.p.length,tag=all?'<span class="pill g">Feito</span>':(x.id===cur?'<span class="pill a">Agora · '+n+'/'+x.p.length+'</span>':'<span class="pill n">'+n+'/'+x.p.length+'</span>');
     h+='<details class="acc" data-pp="'+x.id+'"'+(ppOpen[x.id]?' open':'')+'><summary><span><b>'+x.t+'</b><span class="s">'+x.s+'</span></span>'+tag+'</summary><div class="in">'+
-      x.p.map(function(a,i){a=[T(a[0]),T(a[1])];var k=x.id+i,on=!!st[k],io=!!ppInfo[k];
+      x.p.map(function(a,i){var k=x.id+i,on=!!st[k],io=!!ppInfo[k];
         return '<div class="pp-step"><div class="check'+(on?' done':'')+'" role="checkbox" tabindex="0" aria-checked="'+on+'" data-pk="'+k+'"><span class="box"></span><span class="txt"><b>'+(i+1)+'.</b> '+a[0]+'</span></div>'+
           (a[1]?'<button class="pp-i'+(io?' on':'')+'" data-pi="'+k+'" aria-expanded="'+io+'">'+(io?'Fechar':'Explicar')+'</button><div class="pp-x"'+(io?'':' hidden')+'>'+a[1]+'</div>':'')+'</div>'}).join('')+
       (x.nota?'<p class="pp-note">'+x.nota+'</p>':'')+
@@ -978,7 +778,7 @@ var Q={
  ele:{q:'Foi roubado com violência ou perdido pela companhia?',o:[['Sim','v_ele1'],['Não','v_ele0']]}
 };
 var V={
- v_atr1:['m','Pelo seguro não','Com menos de 6 horas o seguro não paga. Peçam refeições à TAAG. Se for a ida e chegarem mais de 3 horas atrasados a São Tomé, o AirHelp pode reclamar até 600€.'],
+ v_atr1:['m','Pelo seguro não','Com menos de 6 horas o seguro não paga. Peçam refeições à TAAG e guardem a declaração do atraso.'],
  v_atr2:['y','Sim, até 1.500€','Hotel, comida e transporte que pagaram, com faturas e declaração da TAAG.'],
  v_mat1:['y','Sim','Devolvem as compras de primeira necessidade. Confirma no PDF a partir de quantas horas e o máximo.'],
  v_mat2:['m','Não há nada a devolver','O seguro só reembolsa o que gastaste. Se a mala não chegar de vez, isso já é mala perdida.'],
@@ -1009,234 +809,15 @@ $('#quiz').addEventListener('click',function(e){
 });
 path=[{n:'start'}];
 
-/* ---------- visto ---------- */
-function renderVisa(){
-  var saved=store.get('entrada')||'2026-11-13';
-  $('#visa').innerHTML='<label class="small muted" for="ent">Dia de entrada em São Tomé</label><input type="date" id="ent" value="'+saved+'"><div id="vres" style="margin-top:10px"></div>';
-  var f=function(){var v=$('#ent').value;store.set('entrada',v);if(!v){$('#vres').innerHTML='';return}
-    var e=new Date(v+'T12:00:00'),lim=new Date(e.getTime()+14*864e5),saida=new Date('2026-11-29T12:00:00');
-    var dias=Math.round((saida-e)/864e5)+1,fmt=function(x){return x.toLocaleDateString('pt-PT',{day:'numeric',month:'long'})};
-    var over=dias>15;
-    $('#vres').innerHTML='<div class="kv"><span>Último dia sem visto</span><b>'+fmt(lim)+'</b></div><div class="kv"><span>Dias até ao voo (29 nov)</span><b>'+dias+'</b></div>'+
-      (over?'<div class="verdict n"><b>Precisa de visto</b>Mais de 15 dias já não é isento. Peçam o visto online em smf.st/evisa antes de partir e guardem o número de processo. A resposta demora até 7 dias úteis e o pagamento é feito na fronteira. À chegada, mostrem o número no serviço de migração do aeroporto.</div><p class="small">Levem: passaporte, bilhete de regresso, comprovativo do pedido online e prova de dinheiro (pedem 100€ por dia).</p><a class="btn w" target="_blank" rel="noopener" href="https://www.smf.st/evisa/">Pedir visto online</a>':'<div class="verdict y"><b>Dentro dos 15 dias</b>Não é preciso visto.</div>')+
-      '<p class="small muted">Com passaporte de São Tomé não é preciso nada.</p>';
-  };
-  $('#ent').addEventListener('change',f);$('#ent').addEventListener('input',f);f();
-}
 
-/* ---------- conversor ---------- */
 var R=24.5,eur=$('#eur'),stn=$('#stn');
 function fmtN(n){return isFinite(n)?(Math.round(n*100)/100).toString():''}
 eur.addEventListener('input',function(){stn.value=fmtN(parseFloat(eur.value)*R)});
 stn.addEventListener('input',function(){eur.value=fmtN(parseFloat(stn.value)/R)});
 stn.value=fmtN(10*R);
 
-/* ---------- info ---------- */
-
-/* ---------- operadora de cada telemóvel ---------- */
-function opByName(n){var x=(n||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();if(/^celmira/.test(x))return 'unitel';if(/^joao/.test(x))return 'cst';return null}
-var OP='cst';try{OP=localStorage.getItem('stp_op')==='unitel'?'unitel':'cst';var _o=opByName(localStorage.getItem('stp_n'));if(_o)OP=_o}catch(e){}
-var OPS={
- cst:{n:'CST',sub:'CST, pacote de 6 GB por 30 dias · passo a passo',saldo:'marquem <b>*#123*2#</b> e carreguem em ligar',pacote:'Netfone',
-  poupar:'<b>Poupar dados (importante):</b> há queixas recentes de pacotes da CST que acabam muito antes do fim. Façam isto logo no primeiro dia:',
-  fonte:'Preços do site da CST. Podem mudar, por isso confirmem na loja',
-  real:'Em outubro de 2026 houve um protesto em São Tomé contra os serviços da CST, e o regulador (AGER) falou de queixas de clientes sobre pacotes de dados que acabam muito depressa. Um cliente contou que o pacote do mês ficou sem saldo na manhã seguinte.',
-  step:'Comprar um <b>cartão de internet da CST</b> com o pacote <b>Netfone de 6 GB por 30 dias</b> (cerca de 300 dobras, 12€). Pode ser no dia seguinte, numa loja no centro',
-  stepx:'A <b>CST</b> é a operadora com melhor rede em todo o país.',
-  head:[
-  '<b>Operadora: CST.</b> É a que tem melhor rede em todo o país, fora da cidade e nas roças. A Unitel às vezes é mais barata na cidade, mas tem menos cobertura',
-  '<b>Plano: Netfone pré-pago de 6 GB por 30 dias, 300 dobras (cerca de 12€)</b>, um por pessoa. Chega para WhatsApp, mapas e algumas videochamadas. Se fizerem muitas videochamadas, o de <b>12 GB custa 450 dobras (cerca de 18€)</b>. O cartão custa cerca de 80 dobras (3€)',
-  '<b>1.</b> Vão a uma <b>loja da CST no centro</b>, perto de São Marçal. O quiosque do aeroporto às vezes não tem cartões',
-  '<b>2.</b> Levem o <b>passaporte</b> (é obrigatório registar o cartão) e o telemóvel',
-  '<b>3.</b> Peçam: <i>"Um cartão pré-pago com o Netfone de 6 GB por 30 dias"</i>',
-  '<b>4.</b> Paguem em dobras. Perguntem antes se aceitam euros ou cartão',
-  '<b>5.</b> Peçam ao funcionário para <b>pôr o cartão e ativar o pacote</b> ali. Antes de sair da loja, abram uma página na internet para ver se funciona. A ativação pode demorar até 3 horas',
-  '<b>6.</b> No iPhone com dois cartões: <b>Definições → Dados móveis → Dados móveis</b>, escolham a linha CST. Na linha portuguesa deixem o <b>Roaming de dados desligado</b>',
-  '<b>7.</b> O <b>WhatsApp continua com o número de sempre</b>, não mudem nada. Mandem o número novo ao Leonardo',
-  '<b>8.</b> Se os dados acabarem: carreguem saldo numa loja ou quiosque da CST e peçam para renovar o pacote'
- ]},
- unitel:{n:'Unitel',sub:'Unitel, pacote de 30 dias · passo a passo',saldo:'marquem <b>105#</b> e carreguem em ligar (código do site da Unitel)',pacote:'de internet',
-  poupar:'<b>Poupar dados:</b> façam isto logo no primeiro dia, para o pacote durar o mês:',
-  fonte:'Os preços da Unitel vêm de guias de viagem, não do site oficial, e podem estar desatualizados. Confirmem na loja',
-  real:'Não encontrei queixas recentes sobre a Unitel em São Tomé. As queixas de outubro de 2026 foram sobre a CST. A Unitel tem menos rede fora da cidade.',
-  step:'Comprar um <b>cartão de internet da Unitel</b> com o <b>pacote de 30 dias com mais GB</b> (cerca de 300 dobras, 12€, para 2 GB, ou mais em promoção). Pode ser no dia seguinte, numa loja no centro',
-  stepx:'A <b>Unitel</b> tem boa rede na cidade e em São Marçal, mas fraca fora da cidade.',
-  head:[
-  '<b>Operadora: Unitel.</b> Rede boa e muitas vezes mais rápida na cidade e em São Marçal. <b>Fora da cidade</b> (roças, cascatas, norte e sul) a rede é mais fraca ou não há. Aí o SOS e a localização ficam guardados e só são enviados quando voltar a haver rede. Nos passeios, andem com alguém que tenha cartão da CST',
-  '<b>Plano: o pacote de internet de 30 dias com mais GB</b> (a Unitel chama-lhes "BIG net"), um por pessoa. Referência de guias de viagem: <b>2 GB (6 GB em promoção) por cerca de 300 dobras (12€)</b>, ou <b>5 GB (15 GB em promoção) por cerca de 600 dobras (24€)</b>',
-  '<b>1.</b> Vão a uma <b>loja da Unitel no centro</b>, perto de São Marçal. O quiosque do aeroporto às vezes não tem cartões',
-  '<b>2.</b> Levem o <b>passaporte</b> (é obrigatório registar o cartão) e o telemóvel',
-  '<b>3.</b> Peçam: <i>"Um cartão Unitel pré-pago com o pacote de internet de 30 dias com mais GB"</i>. Perguntem quantos GB dá e se há promoção',
-  '<b>4.</b> Paguem em dobras. Perguntem antes se aceitam euros ou cartão',
-  '<b>5.</b> Peçam ao funcionário para <b>pôr o cartão e ativar o pacote</b> ali. Antes de sair da loja, abram uma página na internet para ver se funciona. A ativação pode demorar até 3 horas',
-  '<b>6.</b> No iPhone com dois cartões: <b>Definições → Dados móveis → Dados móveis</b>, escolham a linha Unitel. Na linha portuguesa deixem o <b>Roaming de dados desligado</b>',
-  '<b>7.</b> O <b>WhatsApp continua com o número de sempre</b>, não mudem nada. Mandem o número novo ao Leonardo',
-  '<b>8.</b> Se os dados acabarem: carreguem saldo numa loja ou quiosque da Unitel e ativem outro pacote. Os códigos são do tipo <b>*121*2000#</b> (2 GB) ou <b>*121*5000#</b> (5 GB). Confirmem na loja, porque podem ter mudado'
- ]}
-};
-var SIM_TAIL=[
-  '{POUPAR}',
-  '· iPhone: <b>Definições → Dados móveis → Opções de dados móveis → Modo de poucos dados</b>: ligado',
-  '· <b>Definições → Fotos → Dados móveis</b>: desligado (senão as fotos vão para o iCloud pela rede)',
-  '· <b>Definições → App Store → Transferências automáticas e Dados móveis</b>: desligado',
-  '· WhatsApp: <b>Definições → Armazenamento e dados → Transferência automática de multimédia</b>: tudo em "Wi-Fi"',
-  '· Videochamadas gastam muito, uma hora pode levar 0,5 a 1 GB. Façam-nas com wifi quando der',
-  '· Vejam o saldo de vez em quando: {SALDO}',
-  '· Se parar antes do fim: <b>Problema → A internet do cartão parou</b>',
-  '· <b>Lista completa para o iPhone, para ir marcando: mais abaixo, em "Poupar dados no iPhone"</b>',
-  '<b>Alternativa sem loja:</b> um eSIM comprado online antes de partir (por exemplo 4 GB por 30 dias, cerca de 20 dólares). Funciona logo ao aterrar, mas só em telemóveis com eSIM e é mais caro',
-  '{FONTE}',
-  'Tomadas iguais às de Portugal (220 V): <b>não precisam de adaptador</b>'
-];
-function T(x){if(typeof x!=='string')return x;var o=OPS[OP];return x.replace(/\{SIMSTEP\}/g,o.step).replace(/\{SIMSTEPX\}/g,o.stepx).replace(/\{OP\}/g,o.n).replace(/\{SALDO\}/g,o.saldo).replace(/\{PACOTE\}/g,o.pacote).replace(/\{POUPAR\}/g,o.poupar).replace(/\{FONTE\}/g,o.fonte).replace(/\{REAL\}/g,o.real)}
-
-var INFO=[
- ['São Marçal','Onde vão ficar',['Arredores da cidade de São Tomé, a uns <b>2 km do centro</b>, para sudeste','Aeroporto do outro lado da cidade: 10 a 15 minutos de táxi','Hospital, multibancos e lojas da CST e Unitel ficam no centro, perto','Combinem o preço do táxi antes de entrar'],1],
- ['Dinheiro','Levem notas',['Moeda: <b>dobra</b>, mas euros em notas aceitam-se quase em todo o lado','Cartões só em hotéis e restaurantes maiores, às vezes com taxa','Poucos multibancos, quase só na capital, muitos só <b>Visa</b>','Dinheiro para a viagem toda, dividido por sítios diferentes']],
- ['__SIM__'],
- ['Malária e saúde','Todo o ano',['Repelente sempre, sobretudo ao fim da tarde e à noite','Calças e mangas compridas quando escurece','Rede mosquiteira se houver','Água engarrafada','Medicamentos são difíceis de encontrar, levem os vossos','<b>Febre = médico</b>, mesmo semanas depois de voltar']],
- ['Segurança','Para não serem apanhados de surpresa',['País calmo, mas evitem manifestações e ajuntamentos','Barcos em mar aberto desaconselhados (pirataria no Golfo da Guiné)','Novembro é época de chuvas: inundações e estradas cortadas','Cortes de luz frequentes','Língua: português, e na rua ouve-se muito o forro']]
-];
-var infoOpen={};
-function renderInfo(){var h='';
-  document.querySelectorAll('#info details').forEach(function(d){infoOpen[d.dataset.i]=d.open});
-  INFO.forEach(function(x,i){
-    if(x[0]==='__SIM__'){var o=OPS[OP];
-      h+='<details class="acc" data-i="'+i+'"'+(infoOpen[i]?' open':'')+'><summary><span><b>Cartão de internet</b><span class="s">'+o.sub+'</span></span></summary><div class="in">'+
-        '<p class="small muted" style="margin:8px 0 4px">O meu cartão é da:</p><div class="seg" role="tablist"><button data-op="cst"'+(OP==='cst'?' class="on"':'')+'>CST</button><button data-op="unitel"'+(OP==='unitel'?' class="on"':'')+'>Unitel</button></div>'+
-        list(o.head.concat(SIM_TAIL).map(T))+'</div></details>';return}
-    h+='<details class="acc" data-i="'+i+'"'+(infoOpen[i]?' open':'')+'><summary><span><b>'+x[0]+'</b><span class="s">'+x[1]+'</span></span></summary><div class="in">'+list(x[2])+'</div></details>'});
-  $('#info').innerHTML=h;}
-function applyOp(){S.internet=JSON.parse(T(JSON.stringify(SI_T)));renderInfo();if(typeof renderPP==='function')renderPP();if(typeof PD!=='undefined'&&PD)renderPD()}
-$('#info').addEventListener('click',function(e){var b=e.target.closest('[data-op]');if(!b)return;OP=b.dataset.op;try{localStorage.setItem('stp_op',OP)}catch(err){}log('operadora',OPS[OP].n);applyOp()});
-applyOp();
-
-
-/* ---------- poupar dados (iPhone) ---------- */
-var PD=[
- ['#','O mais importante'],
- ['md','<b>Modo de poucos dados</b>: Definições → Dados móveis → Opções de dados móveis → Modo de dados → <b>Modo de poucos dados</b>','Faz o iPhone parar quase tudo o que corre em segundo plano'],
- ['apps','<b>Dados móveis só para as apps precisas</b>: Definições → Dados móveis, descer até à lista de apps e <b>desligar todas</b> menos WhatsApp, Firefox ou Safari (este guia), Mapas ou Google Maps e Encontrar','É o passo que mais poupa. Se precisarem de outra app, liguem-na só nessa altura'],
- ['wa','<b>Assistência Wi-Fi: desligado</b>. Está no fim de Definições → Dados móveis','Senão o iPhone usa os dados sem avisar quando o wifi está fraco'],
- ['icd','<b>iCloud Drive: desligado</b>, também no fim de Definições → Dados móveis',''],
- ['#','Fotos, cópias e atualizações'],
- ['fot','Definições → Fotos → <b>Dados móveis: desligado</b>','Senão cada foto vai para o iCloud pela rede. Sobem quando houver wifi'],
- ['bg','Definições → Geral → <b>Atualização em segundo plano</b> → escolher <b>Wi-Fi</b>',''],
- ['as','Definições → App Store → <b>Atualizações de apps: desligado</b>, <b>Transferências automáticas</b> nos dados móveis: desligado, <b>Reprodução automática de vídeo: desligado</b>',''],
- ['sw','Definições → Geral → Atualização de software → Atualizações automáticas → <b>desligar as transferências</b>','Uma atualização do iOS pode gastar vários GB'],
- ['mus','Música e Podcasts: Definições → Música (e Podcasts) → <b>Dados móveis: desligado</b>',''],
- ['msg','Definições → Mensagens → <b>Modo de imagem de baixa qualidade: ligado</b>',''],
- ['mail','Definições → Mail → Contas → Obter dados → <b>Manualmente</b>','O email só atualiza quando abrirem a app'],
- ['hs','Definições → Hotspot pessoal → <b>desligado</b>','Para ninguém usar os vossos dados pelo vosso telemóvel'],
- ['#','WhatsApp'],
- ['wam','WhatsApp → Definições → Armazenamento e dados → Transferência automática de multimédia: <b>Fotos, Áudio, Vídeos e Documentos em "Wi-Fi"</b>','Veem a foto ou o vídeo quando tocarem nele'],
- ['wac','WhatsApp → Definições → Armazenamento e dados → <b>Usar menos dados em chamadas: ligado</b>',''],
- ['wab','WhatsApp → Definições → Conversas → Cópia de segurança → <b>Incluir vídeos: desligado</b>',''],
- ['vid','Videochamadas <b>só com wifi</b>. Por dados, chamada de voz','Uma hora de videochamada pode gastar 0,5 a 1 GB'],
- ['#','Antes de partir e lá'],
- ['off','Mapas offline: no Google Maps, foto de perfil → <b>Mapas offline</b> → selecionar o mapa → escolher a ilha de São Tomé → Transferir. Nos Mapas da Apple: foto de perfil → <b>Mapas offline</b> → Transferir novo mapa','Os mapas funcionam sem gastar dados'],
- ['nome','Nome escrito no guia (Início → Segurança)','Assim o Leonardo sabe quem registou a localização'],
- ['home','Guia guardado no ecrã principal: Partilhar → Adicionar ao ecrã principal','Para abrir sem internet'],
- ['enc','Partilha de localização ligada na app Encontrar','Se perderem o telemóvel, vês onde está'],
- ['reg','Registar onde estou feito uma vez, com wifi','Confirma que a localização chega ao Leonardo'],
- ['yt','Vídeos, séries e música: <b>descarregar em casa</b> antes de ir, e ver só com wifi',''],
- ['soc','Instagram, Facebook e TikTok: se os deixarem ligados, ativem a <b>Poupança de dados</b> nas definições de cada app','São das apps que mais gastam'],
- ['rep','No primeiro dia em São Tomé: Definições → Dados móveis → no fim, <b>Repor estatísticas</b>','A partir daí veem quanto cada app gastou'],
- ['sal','De vez em quando, ver o saldo: {SALDO}, ou perguntem na loja','Se acabar antes do tempo: Problema → A internet do cartão parou']
-];
-var PDN=PD.filter(function(c){return c[0]!=='#'}).length,pdOpen=null;
-function renderPD(){
-  var st=getChecks('pd'),done=0,groups=[],g=null,h='';
-  PD.forEach(function(c){if(c[0]==='#'){g={t:c[1],items:[]};groups.push(g)}else g.items.push(c)});
-  if(pdOpen===null){pdOpen={};pdOpen[groups[0].t]=true}else document.querySelectorAll('#pd details').forEach(function(d){pdOpen[d.dataset.g]=d.open});
-  groups.forEach(function(x){
-    var n=x.items.filter(function(c){return st[c[0]]}).length;done+=n;var all=n===x.items.length;
-    h+='<details class="acc" data-g="'+x.t+'"'+(pdOpen[x.t]?' open':'')+'><summary><b>'+x.t+'</b><span class="pill '+(all?'g':'n')+'">'+(all?'Feito':n+'/'+x.items.length)+'</span></summary><div class="in">'+
-      x.items.map(function(c){var on=!!st[c[0]];return '<div class="check'+(on?' done':'')+'" role="checkbox" tabindex="0" aria-checked="'+on+'" data-pd="'+c[0]+'"><span class="box"></span><span class="txt">'+T(c[1])+(c[2]?'<small>'+T(c[2])+'</small>':'')+'</span></div>'}).join('')+'</div></details>'});
-  $('#pd').innerHTML=h;$('#pd-count').textContent=done+' de '+PDN+' feitos';
-}
-$('#pd').addEventListener('click',function(e){var c=e.target.closest('[data-pd]');if(!c)return;var st=getChecks('pd');st[c.dataset.pd]=!st[c.dataset.pd];setChecks('pd',st);renderPD();log('poupar dados',c.dataset.pd+(st[c.dataset.pd]?' feito':' desmarcado'))});
-renderPD();
-
-/* ---------- mapa ---------- */
-var HOME=[0.3189,6.7364];
-var POI=[
- ['Praia de Pantufo',0.3125,6.7455,'Praia','Aldeia de pescadores a 1 km de São Marçal. Canoas a chegar ao fim da tarde.','Praia+de+Pantufo,+São+Tomé'],
- ['Mercado Municipal',0.3362,6.7283,'Cidade','O mercado grande da cidade: fruta, peixe, especiarias. Vai de manhã e guarda bem o telemóvel.','Mercado+Municipal+São+Tomé'],
- ['Catedral da Sé',0.3376,6.7303,'Cidade','Catedral do século XVI, no centro, ao lado do palácio presidencial.','Catedral+da+Sé+São+Tomé'],
- ['Marginal e Baía Ana Chaves',0.3405,6.7330,'Cidade','Passeio à beira-mar com casas coloniais. Bom ao pôr do sol.','Avenida+Marginal+12+de+Julho+São+Tomé'],
- ['Chocolate Claudio Corallo',0.3437,6.7343,'Cidade','Fábrica de chocolate de cacau da ilha, com prova. Confirma os horários antes.','Claudio+Corallo+São+Tomé'],
- ['Forte de São Sebastião',0.3486,6.7367,'Cidade','Forte de 1575 com o Museu Nacional, à entrada da baía.','Museu+Nacional+Forte+São+Sebastião+São+Tomé'],
- ['Praia Lagarto',0.3790,6.7230,'Praia','Praia perto do aeroporto, fácil para um mergulho rápido.','Praia+Lagarto+São+Tomé'],
- ['Roça Monte Café',0.2972,6.6397,'Roça','Roça de café com museu e visita guiada, a uns 30 min de carro.','Roça+Monte+Café+São+Tomé'],
- ['Cascata São Nicolau',0.2867,6.6239,'Natureza','Cascata no meio da floresta, a seguir ao Monte Café.','Cascata+São+Nicolau+São+Tomé'],
- ['Bom Sucesso e Lagoa Amélia',0.2856,6.6092,'Natureza','Jardim botânico e trilho até uma cratera antiga. Vai com guia, chove muito.','Jardim+Botânico+Bom+Sucesso+São+Tomé'],
- ['Roça Agostinho Neto',0.3960,6.6510,'Roça','Uma das roças maiores, com o antigo hospital. Mostra bem a história do cacau.','Roça+Agostinho+Neto+São+Tomé'],
- ['Lagoa Azul',0.4044,6.6153,'Praia','Água transparente e embondeiros no caminho. Das mais bonitas do norte.','Lagoa+Azul+São+Tomé'],
- ['Boca do Inferno',0.2290,6.7360,'Natureza','O mar entra pelas rochas e rebenta para cima. Não te aproximes da beira.','Boca+do+Inferno+São+Tomé'],
- ['Roça Água Izé',0.2190,6.7270,'Roça','Roça antiga à beira-mar, a caminho do sul.','Roça+Água+Izé+São+Tomé'],
- ['Pico Cão Grande',0.1150,6.5700,'Natureza','Agulha de rocha com 300 m, no sul. Dia inteiro de passeio.','Pico+Cão+Grande+São+Tomé'],
- ['Ilhéu das Rolas (Equador)',0.0010,6.5270,'Ilha','A linha do Equador, com marco. Barco curto desde Porto Alegre, no extremo sul.','Ilhéu+das+Rolas+São+Tomé']
-];
-var CAT={Praia:'#1d7fb8',Cidade:'#8a5a00',Roça:'#7a4b2a',Natureza:'#1f7a4d',Ilha:'#6a3fa0'};
-var map=null,meMarker=null,meCircle=null,me=null,watch=null,markers=[];
-function pin(c,txt){return L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],html:'<div style="width:26px;height:26px;border-radius:50%;background:'+c+';color:#fff;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);display:grid;place-items:center;font:800 12px/1 -apple-system,sans-serif">'+txt+'</div>'})}
-function initMap(){
-  renderPlaces();
-  if(map||typeof L==='undefined'||!navigator.onLine&&typeof L==='undefined')return;
-  var el=$('#map');el.innerHTML='';
-  map=L.map(el,{zoomControl:true,attributionControl:true}).setView([0.30,6.68],11);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
-  L.marker(HOME,{icon:pin('#c62828','SM')}).addTo(map).bindPopup('<b>São Marçal</b><br>Onde vão ficar');
-  POI.forEach(function(p,i){
-    var m=L.marker([p[1],p[2]],{icon:pin(CAT[p[3]],i+1)}).addTo(map)
-      .bindPopup('<b>'+p[0]+'</b><br><span style="opacity:.75">'+p[3]+'</span><br>'+p[4]+'<br><a target="_blank" rel="noopener" href="'+maps(p[5],me?me[0]:null,me?me[1]:null)+'">Ir no Google Maps</a>');
-    markers.push(m);
-  });
-  setTimeout(function(){map.invalidateSize()},100);
-}
-function origin(){return me||HOME}
-function renderPlaces(){
-  var o=origin(),list=POI.map(function(p,i){return {p:p,i:i,d:km(o[0],o[1],p[1],p[2])}}).sort(function(a,b){return a.d-b.d});
-  $('#places-h').innerHTML='O que visitar <small>'+(me?'Por ordem de distância de onde estás':'Por ordem de distância de São Marçal')+'</small>';
-  $('#places').innerHTML=list.map(function(x){var p=x.p;
-    return '<div class="pl"><span class="n" style="background:'+CAT[p[3]]+';color:#fff">'+(x.i+1)+'</span><div class="b"><b>'+p[0]+'</b><span class="small muted">'+p[3]+' · '+(x.d<1?Math.round(x.d*1000)+' m':x.d.toFixed(1)+' km')+' em linha reta</span><span class="small">'+p[4]+'</span>'+
-      '<div class="acts"><button class="btn" data-show="'+x.i+'">Ver no mapa</button><a class="btn" target="_blank" rel="noopener" href="'+maps(p[5],me?me[0]:null,me?me[1]:null)+'">Ir</a></div></div></div>'}).join('');
-}
-$('#places').addEventListener('click',function(e){var b=e.target.closest('[data-show]');if(!b||!map)return;var i=+b.dataset.show;log('local visto',POI[i][0]);
-  $('#map').scrollIntoView({behavior:'smooth',block:'center'});map.setView([POI[i][1],POI[i][2]],14);markers[i].openPopup()});
-$('#map-home').addEventListener('click',function(){if(map)map.setView(HOME,14)});
-function where(lat,lon,acc){
-  me=[lat,lon];pos=[lat,lon,Math.round(acc),Date.now()];renderPlaces();
-  var hz=zoneOf(lat,lon);if(hz){hereZone=hz;phase()}
-  var near=POI.map(function(p){return {p:p,d:km(lat,lon,p[1],p[2])}}).sort(function(a,b){return a.d-b.d})[0];
-  var dh=km(lat,lon,HOME[0],HOME[1]);
-  var txt=dh<0.6?'Estás em São Marçal':(near&&near.d<0.8?'Estás perto de '+near.p[0]:(hz==='stp'?'Estás em São Tomé':'Estás fora de São Tomé'));
-  $('#youare').innerHTML='<div class="youare"><b>'+txt+'</b><span id="addr" class="small muted">'+(hz==='stp'?'A '+(dh<1?Math.round(dh*1000)+' m':dh.toFixed(1)+' km')+' de São Marçal':'')+'</span><div class="small muted">Precisão ~'+Math.round(acc)+' m</div></div>'+
-    '<a class="btn wa w" style="margin-top:10px" data-wa="'+esc('Leonardo, estou aqui: https://maps.google.com/?q='+lat.toFixed(5)+','+lon.toFixed(5))+'">'+document.querySelector('.fab').innerHTML+'Mandar-te onde estou</a>';
-  if(map){
-    if(!meMarker){meMarker=L.circleMarker(me,{radius:8,color:'#fff',weight:3,fillColor:'#1d6fe0',fillOpacity:1}).addTo(map).bindPopup('Estás aqui');meCircle=L.circle(me,{radius:acc,color:'#1d6fe0',weight:1,fillOpacity:.12}).addTo(map);map.setView(me,15)}
-    else{meMarker.setLatLng(me);meCircle.setLatLng(me).setRadius(acc)}
-  }
-}
-var lastAddr=0;
-function addr(lat,lon){
-  if(Date.now()-lastAddr<20000||!navigator.onLine)return;lastAddr=Date.now();
-  fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&accept-language=pt&lat='+lat+'&lon='+lon).then(function(r){return r.json()}).then(function(j){
-    var a=j.address||{},parts=[a.road,a.suburb||a.neighbourhood||a.village||a.hamlet,a.city||a.town].filter(Boolean);
-    var el=$('#addr');if(el&&parts.length)el.textContent=parts.join(', ');
-  }).catch(function(){});
-}
-$('#map-me').addEventListener('click',function(){
-  if(!navigator.geolocation){$('#youare').innerHTML='<p class="small" style="color:var(--red)">Este browser não dá acesso à localização.</p>';return}
-  $('#map-me').textContent='A procurar...';
-  if(watch!=null)navigator.geolocation.clearWatch(watch);
-  watch=navigator.geolocation.watchPosition(function(p){$('#map-me').textContent='A seguir-te';where(p.coords.latitude,p.coords.longitude,p.coords.accuracy);addr(p.coords.latitude,p.coords.longitude)},
-    function(err){$('#map-me').textContent='Onde estou';$('#youare').innerHTML='<p class="small" style="color:var(--red)">'+(err.code===1?'A localização está bloqueada. No iPhone: Definições > Privacidade > Localização > Safari > Ao usar a app.':'Não deu para obter a localização. Liga o GPS e tenta outra vez.')+'</p>'},
-    {enableHighAccuracy:true,timeout:20000,maximumAge:15000});
-});
-
 /* ---------- registo ---------- */
+var HOME=[0.3189,6.7364];
 var pos=null,NAME='',DID='',sending=false;
 try{NAME=localStorage.getItem('stp_n')||'';DID=localStorage.getItem('stp_d')||'';if(!DID){DID=Math.random().toString(36).slice(2,8);localStorage.setItem('stp_d',DID)}}catch(e){DID=DID||Math.random().toString(36).slice(2,8)}
 function qGet(){return store.get('q')||mem.q||[]}
@@ -1289,7 +870,7 @@ function regLoc(manual){
   },{enableHighAccuracy:true,timeout:20000,maximumAge:30000});
 }
 function hello(){var h=$('#hello');if(h)h.textContent=NAME?'Olá, '+NAME+' · ':''}
-function saveName(v){v=(v||'').trim().slice(0,30);if(!v)return false;NAME=v;try{localStorage.setItem('stp_n',v)}catch(e){}var o=opByName(v);if(o&&o!==OP){OP=o;try{localStorage.setItem('stp_op',o)}catch(e){}applyOp()}log('nome',v);hello();who();return true}
+function saveName(v){v=(v||'').trim().slice(0,30);if(!v)return false;NAME=v;try{localStorage.setItem('stp_n',v)}catch(e){}log('nome',v);hello();who();return true}
 $('#name-ok').addEventListener('click',function(){if(saveName($('#name-in').value))$('#name-ov').hidden=true;else $('#name-in').focus()});
 $('#name-in').addEventListener('keydown',function(e){if(e.key==='Enter')$('#name-ok').click()});
 function who(){
@@ -1336,7 +917,7 @@ if(LOG){
 if(POL){document.querySelectorAll('.pol').forEach(function(el){el.textContent=POL})}
 $('#copypol').addEventListener('click',function(){if(POL)copy(POL);else toast('O número está no PDF da apólice')});
 if(!ME){document.querySelectorAll('[data-tel]').forEach(function(b){b.style.display='none'})}
-phase();renderCL();renderPP();renderFL();renderTiles();renderQuiz();renderVisa();
+phase();renderPP();renderFL();renderTiles();renderQuiz();
 log('abriu o guia',(navigator.userAgent.match(/iPhone|Android|iPad|Windows|Mac/)||[''])[0]);
 if(LOG&&store.get('auto'))regLoc(false);
 /* aberto pelo lembrete diário do calendário: regista logo onde estão */
@@ -1359,6 +940,5 @@ window.addEventListener('scroll',function(){
 },{passive:true});
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </body>
 </html>

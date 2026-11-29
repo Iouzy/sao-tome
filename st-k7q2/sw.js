@@ -1,5 +1,5 @@
 /* Guarda o guia no telemóvel para abrir sem internet. */
-var C='guia-v1';
+var C='guia-v2';
 var CORE=['./','./index.html'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}));
@@ -14,10 +14,5 @@ self.addEventListener('fetch',function(e){
   if(r.mode==='navigate'||(u.origin===location.origin&&/\/(index\.html)?$/.test(u.pathname))){
     e.respondWith(fetch(r).then(function(res){var cp=res.clone();caches.open(C).then(function(c){c.put('./index.html',cp)});return res})
       .catch(function(){return caches.match('./index.html')}));
-    return;
-  }
-  /* mapa (Leaflet): usa o guardado, senão vai buscar e guarda */
-  if(u.hostname==='cdnjs.cloudflare.com'){
-    e.respondWith(caches.match(r).then(function(m){return m||fetch(r).then(function(res){var cp=res.clone();caches.open(C).then(function(c){c.put(r,cp)});return res})}));
   }
 });
