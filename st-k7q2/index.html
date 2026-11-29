@@ -306,7 +306,11 @@ details.acc>.in{padding:6px 16px 12px}
 
   <h2>Escala em Luanda</h2>
   <div class="card">
-    <p style="margin:0">Só 2h20. Se o voo de São Tomé atrasar mais de 1h30, há risco de perder o de Lisboa. Os 4 voos são da mesma reserva, por isso é a TAAG que tem de vos pôr no seguinte. Fiquem juntos: com passaporte de São Tomé pode não ser possível sair do aeroporto.</p>
+    <p style="margin:0 0 8px"><b>A escala agora é longa.</b> A TAAG antecipou o DT511 de 18:20 para as <b>12:35</b> (aviso da TAAG na véspera às 17:40, por email e WhatsApp: "O Voo DT511 São Tomé - Luanda de 29/11/2026, está confirmado para às 12:35"). O aviso não fala do voo de Lisboa. Call Center da TAAG: <a href="tel:+244923190000">+244 923 190 000</a>. Aterraram em Luanda à tarde e ficam à espera do voo de Lisboa.</p>
+    <p style="margin:0 0 8px"><b>Vejam no email, no WhatsApp ou no ecrã do aeroporto a hora do DT650.</b> Se a TAAG também o mudou, vale essa hora e não a deste guia.</p>
+    <p style="margin:0 0 8px">Peçam ao balcão de transferências da TAAG <b>vouchers de refeição</b> pela espera longa causada pela mudança de horário. Se recusarem, guardem os recibos do que comprarem.</p>
+    <p style="margin:0 0 8px">Guardem capturas de ecrã do email e do WhatsApp com a data e a hora do aviso. São a prova se quiserem reclamar depois à TAAG, pelo site ou por email, com educação e só factos. Não há lei europeia neste voo, por isso uma indemnização em dinheiro é pouco provável, mas podem pedir o reembolso de despesas e um gesto comercial.</p>
+    <p style="margin:0">Fiquem juntos e na zona de embarque: com passaporte de São Tomé pode não ser possível sair do aeroporto.</p>
   </div>
 
   <h2>Últimas dobras <small>Em Portugal não se trocam: gastem-nas antes do aeroporto</small></h2>
@@ -472,7 +476,7 @@ var S={
   real:'A TAAG tem tido atrasos de várias horas entre São Tomé e Luanda, por vezes sem comida nem informação. Levem água e comida na mochila.',
   msg:'Boa tarde. O voo TAAG ___ do dia ___ (partida prevista ___) saiu às ___, com ___ horas de atraso. Peço declaração escrita do atraso e do motivo, e reembolso das despesas (faturas em anexo). Reserva: ___. Obrigado.',
   msgTo:'Para a TAAG'},
- ligacao:{t:'Perdemos a ligação em Luanda',s:'Regresso, a escala de 2h20',ic:'link',hot:1,
+ ligacao:{t:'Perdemos a ligação em Luanda',s:'Regresso, a escala em Luanda',ic:'link',hot:1,
   agora:['Vão ao balcão de transferências da TAAG em Luanda','Peçam lugar no <b>próximo voo para Lisboa</b>, sem custo (é a mesma reserva)','Peçam hotel e refeições até ao novo voo','Fiquem juntos: com passaporte de São Tomé pode não ser possível sair do aeroporto','Peçam declaração escrita da ligação perdida','Avisem-me e abram incidente na app'],
   nao:['Comprar bilhete novo por vossa conta','Separarem-se','Aceitar sair sem lugar marcado no voo seguinte'],
   guarda:['Declaração da ligação perdida','Novo cartão de embarque','Faturas'],
@@ -545,10 +549,10 @@ document.addEventListener('click',function(e){
 /* ---------- fase da viagem ---------- */
 function d(s){return new Date(s)}
 var EV=[
- ['2026-11-29T09:00:00Z','Confirmar a hora do voo em flytaag.com','gerir reserva','stp'],
- ['2026-11-29T15:20:00Z','Sair para o aeroporto de São Tomé','3 h antes','stp'],
- ['2026-11-29T18:20:00Z','Parte o DT511 São Tomé → Luanda','','stp'],
- ['2026-11-29T20:35:00Z','Chegam a Luanda','só 2h20 para a ligação','lad'],
+ ['2026-11-29T06:00:00Z','Confirmar a hora do voo em flytaag.com','gerir reserva','stp'],
+ ['2026-11-29T09:35:00Z','Sair para o aeroporto de São Tomé','3 h antes','stp'],
+ ['2026-11-29T12:35:00Z','Parte o DT511 São Tomé → Luanda','antecipado, era 18:20','stp'],
+ ['2026-11-29T14:50:00Z','Chegam a Luanda','espera longa até ao voo de Lisboa','lad'],
  ['2026-11-29T22:55:00Z','Parte o DT650 Luanda → Lisboa','','lad'],
  ['2026-11-30T07:10:00Z','Chegam a Lisboa, Terminal 1','em casa','lis']
 ].map(function(e){return {t:d(e[0]),w:e[1],n:e[2],z:e[3]}});
@@ -556,7 +560,7 @@ var TZ={lis:'Europe/Lisbon',lad:'Africa/Luanda',stp:'Africa/Sao_Tome'};
 var hereZone=null;
 function zoneNow(now){
   if(hereZone)return hereZone;
-  if(now<d('2026-11-29T18:20:00Z'))return 'stp';
+  if(now<d('2026-11-29T12:35:00Z'))return 'stp';
   if(now<d('2026-11-29T22:55:00Z'))return 'lad';
   return 'lis';
 }
@@ -596,8 +600,8 @@ function km(a,b,c,e){var R=6371,r=Math.PI/180,x=(c-a)*r,y=(e-b)*r,q=Math.sin(x/2
 function zoneOf(lat,lon){if(lat>-2&&lat<2.5&&lon>5.5&&lon<8)return 'stp';if(lat>-19&&lat<-4&&lon>11&&lon<24.5)return 'lad';if(lat>36&&lat<43&&lon>-10&&lon<-6)return 'lis';return null}
 /* ---------- voos ---------- */
 var FL=[
- ['DT511','DTA511','São Tomé → Luanda','29 nov 18:20 → 21:35','2026-11-29T18:20:00Z','2026-11-29T20:35:00Z','Sai de São Tomé (TMS) · chega ao NBJ de Luanda · cerca de 2h15'],
- ['DT650','DTA650','Luanda → Lisboa','29 nov 23:55 → 30 nov 07:10','2026-11-29T22:55:00Z','2026-11-30T07:10:00Z','Sai do NBJ de Luanda · chega ao <b>Terminal 1</b> de Lisboa · costuma ser Boeing 777-300ER · cerca de 7h40']
+ ['DT511','DTA511','São Tomé → Luanda','29 nov 12:35 → à tarde (antecipado, era 18:20)','2026-11-29T12:35:00Z','2026-11-29T14:50:00Z','Antecipado pela TAAG de 18:20 para as 12:35, com aviso na véspera às 17:40 por email e WhatsApp · sai de São Tomé (TMS) · chega ao NBJ de Luanda'],
+ ['DT650','DTA650','Luanda → Lisboa','29 nov 23:55 → 30 nov 07:10','2026-11-29T22:55:00Z','2026-11-30T07:10:00Z','<b>Confirmem a hora no email, no WhatsApp ou no ecrã do aeroporto:</b> se a TAAG também mudou este voo, vale a hora nova · sai do NBJ de Luanda · chega ao <b>Terminal 1</b> de Lisboa · costuma ser Boeing 777-300ER · cerca de 7h40']
 ];
 function left(ms){var m=Math.round(ms/6e4),dd=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;
   return dd>0?dd+' d '+hh+' h':(hh>0?hh+' h '+mm+' min':mm+' min')}
@@ -622,19 +626,22 @@ function renderFL(){
 /* ---------- passo a passo ---------- */
 /* cada passo: [o que fazer, explicação que abre em "Explicar"] */
 var PP=[
- {id:'stp2',t:'1. Aeroporto de São Tomé',s:'29 nov · voo às 18:20, chegar às 15:20',fim:'2026-11-29T18:20:00Z',
+ {id:'stp2',t:'1. Aeroporto de São Tomé',s:'29 nov · voo antecipado para as 12:35, chegar às 09:35',fim:'2026-11-29T12:35:00Z',
   p:[['De manhã, confirmar a hora do voo em flytaag.com (gerir reserva)','A TAAG muda horários com frequência. Em flytaag.com, em "Gerir reserva", escrevam o código da reserva e o apelido e vejam a hora.'],
      ['Gastar ou trocar as dobras antes. Em Portugal não se trocam','A dobra é o dinheiro de São Tomé e fora do país ninguém a troca. Gastem-na ou troquem por euros antes de ir para o aeroporto.'],
-     ['Chegar ao aeroporto às <b>15:20</b>, 3 horas antes','O aeroporto de São Tomé é pequeno, mas o check-in pode ser lento e fecha cedo.'],
+     ['Chegar ao aeroporto às <b>09:35</b>, 3 horas antes (o voo passou para as 12:35)','O aeroporto de São Tomé é pequeno, mas o check-in pode ser lento e fecha cedo.'],
      ['No check-in, ver se a etiqueta das malas diz <b>LIS</b> (Lisboa). Assim só as voltam a ver em Lisboa','As 3 letras grandes na etiqueta da mala são o destino final. <b>LIS</b> é Lisboa. Se disser LAD ou NBJ (Luanda), peçam para corrigir.'],
-     ['Pedir os <b>dois cartões de embarque</b>: São Tomé–Luanda e Luanda–Lisboa','Na volta só têm 2h20 em Luanda. Sair de São Tomé já com os dois cartões evita perder tempo no balcão de transferências.'],
+     ['Pedir os <b>dois cartões de embarque</b>: São Tomé–Luanda e Luanda–Lisboa','Sair de São Tomé já com os dois cartões evita ter de passar pelo balcão de transferências em Luanda.'],
      ['<b>Tirar foto aos talões das malas</b> e aos cartões de embarque','São talões novos, os da volta. Os da ida já não servem para estas malas. Se uma mala não aparecer em Lisboa, o talão é a prova.'],
      ['Imigração e segurança','Na imigração carimbam a saída de São Tomé. Na segurança as mochilas passam pelo raio-X: líquidos até 100 ml no saco transparente.'],
      ['Esperar na porta. Se o voo atrasar mais de 1 hora, avisar o Leonardo','Em São Tomé há poucas portas e os avisos são feitos em voz alta. Se o voo atrasar mais de 1h30, a ligação em Luanda fica em risco: avisem-me logo e vejam "Problema: O voo atrasou".']],
   sc:[['atraso','O voo atrasou'],['seguranca','Não deixam passar uma coisa']],
   wa:'Leonardo, já fizemos o check-in em São Tomé. Malas despachadas até Lisboa.'},
- {id:'lad2',t:'2. Voo para Luanda e escala curta',s:'DT511 · aterra 21:35 · só 2h20 para o voo de Lisboa',fim:'2026-11-29T22:55:00Z',
-  p:[['Ao aterrar, ir <b>logo</b> para <b>Transferências</b>, sem paragens','Só têm 2h20 e o embarque fecha uns 20 a 30 minutos antes do voo. Nada de lojas nem comida até estarem na porta certa.'],
+ {id:'lad2',t:'2. Voo para Luanda e escala longa',s:'DT511 antecipado · aterraram à tarde · esperam pelo voo de Lisboa',fim:'2026-11-29T22:55:00Z',
+  p:[['Ao aterrar, seguir as placas de <b>Transferências</b>','Não saiam pela imigração de Angola. Fiquem na zona de ligações até ao voo de Lisboa.'],
+     ['Confirmar a hora do <b>DT650</b> no email, no WhatsApp ou no ecrã','A TAAG antecipou o voo de São Tomé. Vejam se também mudou o de Lisboa e sigam a hora mais recente que receberam.'],
+     ['Pedir à TAAG <b>vouchers de refeição</b> pela espera longa','A espera é por causa da mudança de horário da TAAG. Peçam com educação no balcão de transferências. Se disserem que não, guardem os recibos do que comprarem.'],
+     ['Guardar capturas do email e do WhatsApp do aviso (véspera, 17:40)','Servem de prova se quiserem reclamar à TAAG depois da viagem.'],
      ['As malas seguem sozinhas para Lisboa, <b>não as vão buscar</b>','A TAAG passa as malas para o avião de Lisboa. Não passam pela imigração de Angola.'],
      ['Se não têm o cartão de embarque do Luanda–Lisboa, balcão de transferências da TAAG','Só é preciso se em São Tomé vos deram apenas um cartão. Mostrem a reserva e os passaportes.'],
      ['Ver no ecrã a porta do <b>DT650</b> e ir direto para lá','Nos ecrãs procurem <b>DT650 Lisboa</b> e sigam as placas com o número da porta. Primeiro vão à porta e só depois, se sobrar tempo, comprem alguma coisa perto dela.'],
