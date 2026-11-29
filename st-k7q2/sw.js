@@ -1,5 +1,5 @@
 /* Guarda o guia no telemóvel para abrir sem internet. */
-var C='guia-v2';
+var C='guia-v3';
 var CORE=['./','./index.html'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}));
